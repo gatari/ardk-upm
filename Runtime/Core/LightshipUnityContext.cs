@@ -21,6 +21,9 @@ namespace Niantic.Lightship.AR.Core
     /// </summary>
     public class LightshipUnityContext
     {
+        [DllImport("__Internal", EntryPoint = "LightshipARDK_LoadPluginFromUnity")]
+        public static extern void LoadPluginFromUnity();
+
         /// <summary>
         /// <c>UnityContextHandle</c> holds a pointer to the native Lightship Unity context.  This is intended to be used only by Lightship packages.
         /// </summary>
@@ -44,6 +47,10 @@ namespace Niantic.Lightship.AR.Core
         internal static void Initialize(bool isDeviceLidarSupported, bool disableTelemetry = false, string featureFlagFilePath = "")
         {
 #if NIANTIC_LIGHTSHIP_AR_LOADER_ENABLED
+            Log.Info("Load Plugin From Unity Start");
+            LoadPluginFromUnity();
+            Log.Info("Load Plugin From Unity End");
+
             s_isDeviceLidarSupported = isDeviceLidarSupported;
 
             if (UnityContextHandle != IntPtr.Zero)

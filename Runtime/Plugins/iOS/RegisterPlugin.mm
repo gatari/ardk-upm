@@ -24,6 +24,6 @@ __strong RegisterPlugin *_instance;
 -(void)applicationDidFinishLaunching:(NSNotification*) notification
 {
     NSLog(@"[Override_iOS applicationDidFinishLaunching:%@]", notification);
-    UnityRegisterRenderingPluginV5(&UnityPluginLoad, &UnityPluginUnload);
+    // UnityRegisterRenderingPluginV5(&UnityPluginLoad, &UnityPluginUnload);
 }
 @end
