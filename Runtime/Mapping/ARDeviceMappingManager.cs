@@ -217,6 +217,10 @@ namespace Niantic.Lightship.AR.Mapping
 
         private void Update()
         {
+            if (_state != MappingState.Mapping && _state != MappingState.Stopped)
+            {
+                return;
+            }
 
             // Check map/graph generated and sync every 10 frames
             // TODO: make it configurable how often processing map/graph sync
